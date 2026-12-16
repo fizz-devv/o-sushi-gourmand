@@ -123,10 +123,10 @@ export default function ContactPage() {
                 </span>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 grid grid-cols-1 gap-3">
                 <a
                   href={RESTAURANT.phone.href}
-                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-seal px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-rice transition-colors hover:bg-seal-dark"
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-seal px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-rice transition-colors hover:bg-seal-dark"
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Appeler · {RESTAURANT.phone.display}</span>
@@ -135,7 +135,7 @@ export default function ContactPage() {
                   href={RESTAURANT.links.googleMapsDirections}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-rice/25 bg-lacquer-soft px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-rice transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-rice/25 bg-lacquer-soft px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-rice transition-colors hover:border-gold hover:text-gold"
                 >
                   <Navigation
                     className="h-4 w-4 shrink-0 text-gold"
