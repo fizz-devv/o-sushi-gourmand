@@ -116,7 +116,7 @@ export function OpeningHoursCard() {
 
       <p className="mt-4 text-xs italic text-muted">
         Horaires relevés sur les fiches publiques (créneaux du midi mardi au
-        vendredi à confirmer directement au salon / par téléphone).
+        vendredi à confirmer directement au restaurant ou par téléphone).
       </p>
     </section>
   );
