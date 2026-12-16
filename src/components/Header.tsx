@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
@@ -18,12 +19,15 @@ export function Header() {
           className="group flex items-center gap-3"
           onClick={() => setMobileOpen(false)}
         >
-          {/* Sceau hanko japonais carré */}
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-seal bg-seal font-serif text-xs font-bold tracking-tighter text-rice transition-transform group-hover:scale-105"
-          >
-            O&apos;S
+          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/45 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
+            <Image
+              src="/images/logo-o-sushi-gourmand.png"
+              alt={`Logo officiel ${RESTAURANT.name}`}
+              fill
+              sizes="44px"
+              className="object-cover"
+              priority
+            />
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-serif text-lg font-semibold tracking-wide text-rice sm:text-xl">

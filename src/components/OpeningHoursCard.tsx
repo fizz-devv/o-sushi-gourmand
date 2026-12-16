@@ -112,8 +112,8 @@ export function OpeningHoursCard() {
       </dl>
 
       <p className="mt-4 text-xs italic text-ash">
-        Horaires relevés sur les fiches publiques (créneaux du midi mardi au
-        vendredi à confirmer directement au restaurant ou par téléphone).
+        Horaires issus de la carte officielle (@osushigourmand) — Mardi à
+        Vendredi midi &amp; soir, Samedi et Dimanche soir.
       </p>
     </section>
   );

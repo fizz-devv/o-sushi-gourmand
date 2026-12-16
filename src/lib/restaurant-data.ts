@@ -117,9 +117,9 @@ export const OPENING_HOURS: DaySchedule[] = [
     schemaDay: "Tuesday",
     slots: [
       { open: "11:30", close: "13:30" },
-      { open: "18:00", close: "22:00" },
+      { open: "18:30", close: "22:00" },
     ],
-    display: "11h30 – 13h30 · 18h00 – 22h00",
+    display: "11h30 – 13h30 · 18h30 – 22h00",
   },
   {
     dayIndex: 3,
@@ -127,9 +127,9 @@ export const OPENING_HOURS: DaySchedule[] = [
     schemaDay: "Wednesday",
     slots: [
       { open: "11:30", close: "13:30" },
-      { open: "18:00", close: "22:00" },
+      { open: "18:30", close: "22:00" },
     ],
-    display: "11h30 – 13h30 · 18h00 – 22h00",
+    display: "11h30 – 13h30 · 18h30 – 22h00",
   },
   {
     dayIndex: 4,
@@ -137,9 +137,9 @@ export const OPENING_HOURS: DaySchedule[] = [
     schemaDay: "Thursday",
     slots: [
       { open: "11:30", close: "13:30" },
-      { open: "18:00", close: "22:00" },
+      { open: "18:30", close: "22:00" },
     ],
-    display: "11h30 – 13h30 · 18h00 – 22h00",
+    display: "11h30 – 13h30 · 18h30 – 22h00",
   },
   {
     dayIndex: 5,
@@ -147,23 +147,23 @@ export const OPENING_HOURS: DaySchedule[] = [
     schemaDay: "Friday",
     slots: [
       { open: "11:30", close: "13:30" },
-      { open: "18:00", close: "22:00" },
+      { open: "18:30", close: "22:00" },
     ],
-    display: "11h30 – 13h30 · 18h00 – 22h00",
+    display: "11h30 – 13h30 · 18h30 – 22h00",
   },
   {
     dayIndex: 6,
     dayName: "Samedi",
     schemaDay: "Saturday",
-    slots: [{ open: "18:00", close: "22:00" }],
-    display: "18h00 – 22h00",
+    slots: [{ open: "18:30", close: "22:00" }],
+    display: "18h30 – 22h00",
   },
   {
     dayIndex: 0,
     dayName: "Dimanche",
     schemaDay: "Sunday",
-    slots: [{ open: "18:00", close: "22:00" }],
-    display: "18h00 – 22h00",
+    slots: [{ open: "18:30", close: "22:00" }],
+    display: "18h30 – 22h00",
   },
 ];
 
@@ -175,10 +175,10 @@ export const CATERING_PLATTERS: MenuItem[] = [
       "18 Makis assortis, 18 California assortis, 6 Salmon Rolls Saumon Fromage.",
   },
   {
-    name: "Plateau Mix — 50 pièces",
+    name: "Plateau Mix — 54 pièces",
     price: "50,00 €",
     detail:
-      "18 Makis assortis (saumon, thon, crevette), 18 California assortis (saumon, poulet, végétarien), 8 Salmon & Avocado Rolls, 6 pièces Premium (tempura, mayo spicy).",
+      "18 Makis assortis (saumon, thon, crevette), 18 California Rolls assortis (saumon, poulet, végétarien), 18 pièces Tex-Mex assorties (8 tempuras de crevettes, 8 samoussas au choix, 2 portions de Curly Fries).",
   },
   {
     name: "Plateau XL — 60 pièces",
@@ -347,7 +347,8 @@ export const MENU_TABS: MenuTabGroup[] = [
         title: "Nos Tartares",
         note: "Servis sur base de riz vinaigré",
         items: [
-          { name: "Tartare Saumon", price: "13,90 €" },
+          { name: "Tartare Saumon avocat", price: "13,90 €" },
+          { name: "Tartare Saumon mangue", price: "13,90 €" },
           { name: "Tartare Thon, avocat", price: "14,90 €" },
           { name: "Tartare Thon, mangue", price: "14,90 €" },
         ],
@@ -375,14 +376,26 @@ export const MENU_TABS: MenuTabGroup[] = [
         title: "Nos Woks",
         note: "Nouilles sautées, légumes, sauce wok maison · Version Spicy sur demande",
         items: [
-          { name: "Wok Végétarien", price: "10,00 €" },
+          {
+            name: "Wok Végétarien",
+            price: "10,00 €",
+            detail: "Légumes & nouilles sautées",
+          },
           {
             name: "Wok Poulet",
             price: "11,90 €",
             detail: "Poulet croustillant épicé, légumes & nouilles sautées",
           },
-          { name: "Wok Crevettes", price: "11,90 €" },
-          { name: "Wok Bœuf", price: "11,90 €" },
+          {
+            name: "Wok Crevettes",
+            price: "11,90 €",
+            detail: "Crevettes, légumes & nouilles sautées",
+          },
+          {
+            name: "Wok Bœuf",
+            price: "11,90 €",
+            detail: "Bœuf émincé, légumes & nouilles sautées",
+          },
         ],
       },
       {
@@ -456,15 +469,18 @@ export function buildRestaurantJsonLd() {
     "@id": `${SITE_URL}/#restaurant`,
     name: RESTAURANT.name,
     url: SITE_URL,
+    logo: `${SITE_URL}/images/logo-o-sushi-gourmand.png`,
     image: [
-      `${SITE_URL}/images/plateau-sushis.jpg`,
-      `${SITE_URL}/images/salle.jpg`,
+      `${SITE_URL}/images/traiteur-box-rolls-fleurs.jpg`,
+      `${SITE_URL}/images/traiteur-buffet-complet.jpg`,
+      `${SITE_URL}/images/chef-arthur-cuisine.jpg`,
+      `${SITE_URL}/images/salle.avif`,
     ],
     telephone: RESTAURANT.phone.e164,
     priceRange: "€€",
     servesCuisine: ["Japonaise", "Sushi", "Poke Bowl", "Wok", "Traiteur"],
     description:
-      "O' Sushi Gourmand à Villeneuve-lès-Maguelone (34750) : sushis, makis, rolls, poke bowls, woks, grands plateaux à partager et composition traiteur sur mesure. Sur place, à emporter et livraison.",
+      "O' Sushi Gourmand à Villeneuve-lès-Maguelone (34750) : sushis, makis, rolls, poke bowls, woks, grands plateaux à partager et box traiteur événementielles sur mesure. Sur place, à emporter et livraison.",
     hasMenu: `${SITE_URL}/carte`,
     acceptsReservations: "True",
     address: {

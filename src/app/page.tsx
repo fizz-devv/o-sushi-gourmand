@@ -112,12 +112,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Collage bento asymétrique de 3 vraies photos publiques */}
+            {/* Collage bento asymétrique de 3 vraies photos @osushigourmand */}
             <div className="grid grid-cols-12 gap-3 lg:col-span-6">
               <div className="relative col-span-7 aspect-[4/5] overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
                 <Image
-                  src="/images/assortiment-terrasse.avif"
-                  alt={`Assortiment de rolls, nems et bowl crousty chez ${RESTAURANT.name}`}
+                  src="/images/traiteur-box-rolls-fleurs.jpg"
+                  alt={`Box de rolls garnis de fleurs comestibles et jeunes pousses chez ${RESTAURANT.name}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 60vw, 30vw"
@@ -127,8 +127,8 @@ export default function HomePage() {
               <div className="col-span-5 flex flex-col gap-3">
                 <div className="relative flex-1 overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
                   <Image
-                    src="/images/bowl-crousty.avif"
-                    alt={`Bowl Crousty Tenders ${RESTAURANT.name}`}
+                    src="/images/traiteur-buffet-complet.jpg"
+                    alt={`Box traiteur événementielles sushis, charcuterie et fromages — ${RESTAURANT.name}`}
                     fill
                     priority
                     sizes="(max-width: 1024px) 40vw, 20vw"
@@ -137,8 +137,8 @@ export default function HomePage() {
                 </div>
                 <div className="relative flex-1 overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
                   <Image
-                    src="/images/poke-saumon.avif"
-                    alt={`Poke saumon et avocat ${RESTAURANT.name}`}
+                    src="/images/bowl-crousty.avif"
+                    alt={`Bowl Crousty Tenders ${RESTAURANT.name}`}
                     fill
                     sizes="(max-width: 1024px) 40vw, 20vw"
                     className="object-cover object-center"
@@ -199,34 +199,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bloc 3 — Bandeau Traiteur & Salle sur place */}
+      {/* Bloc 3 — La passion en cuisine & Traiteur événementiel */}
       <section className="bg-rice py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 overflow-hidden rounded-sm border border-line bg-bamboo/40 lg:grid-cols-12">
-            <div className="relative aspect-[16/10] w-full bg-lacquer lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[320px]">
+            <div className="relative aspect-[4/5] w-full bg-lacquer sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[360px]">
               <Image
-                src="/images/salle.avif"
-                alt={`Salle intérieure d'${RESTAURANT.name} à ${RESTAURANT.address.city}`}
+                src="/images/chef-arthur-cuisine.jpg"
+                alt={`Préparation en cuisine chez ${RESTAURANT.name} à ${RESTAURANT.address.city}`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-[center_20%]"
               />
             </div>
 
-            <div className="p-6 sm:p-8 lg:col-span-6 lg:p-10">
+            <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-seal-dark">
-                Place des Héros · {RESTAURANT.address.city}
+                La passion au cœur de notre cuisine
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-ink">
-                En salle, à emporter ou en plateaux traiteur
+                En salle, à emporter ou en box traiteur sur mesure
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-stone">
-                Pour un déjeuner ou dîner au{" "}
+                Chaque commande est préparée minute au{" "}
                 <strong className="font-medium text-ink">
                   {RESTAURANT.address.street}
-                </strong>
-                , une livraison locale ou une commande événementielle sur mesure
-                autour de Montpellier Sud.
+                </strong>{" "}
+                : plateaux de sushis, bowls, woks et box événementielles
+                fleuries (sushis, makis, charcuterie &amp; fromages) autour de
+                Montpellier Sud.
               </p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -234,7 +235,7 @@ export default function HomePage() {
                   href="/traiteur"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-lacquer px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-rice transition-colors hover:bg-seal"
                 >
-                  <span>Offre Traiteur</span>
+                  <span>Découvrir le Traiteur</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <a

@@ -36,10 +36,10 @@ export const metadata: Metadata = {
       "Des saveurs fraîches, une passion gourmande. Sushis, rolls, poke bowls, woks et plateaux sur mesure à Villeneuve-lès-Maguelone (4,5/5 sur 136 avis Google).",
     images: [
       {
-        url: "/images/assortiment-terrasse.avif",
-        width: 1200,
-        height: 900,
-        alt: `Assortiment de sushis et rolls — ${RESTAURANT.name} à Villeneuve-lès-Maguelone`,
+        url: "/images/traiteur-box-rolls-fleurs.jpg",
+        width: 736,
+        height: 893,
+        alt: `Box de rolls garnis de fleurs comestibles — ${RESTAURANT.name} à Villeneuve-lès-Maguelone`,
       },
     ],
   },
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${RESTAURANT.name} — Sushis & Traiteur à Villeneuve-lès-Maguelone`,
     description:
-      "Sushis, rolls, poke bowls, woks et plateaux traiteur sur mesure au 34 Place des Héros, Villeneuve-lès-Maguelone. 06 89 17 71 81.",
-    images: ["/images/assortiment-terrasse.avif"],
+      "Sushis, rolls, poke bowls, woks et box traiteur sur mesure au 34 Place des Héros, Villeneuve-lès-Maguelone. 06 89 17 71 81.",
+    images: ["/images/traiteur-box-rolls-fleurs.jpg"],
   },
 };
 
@@ -79,9 +79,9 @@ export default function RootLayout({
           <span className="font-semibold text-gold">
             Maquette de démonstration
           </span>{" "}
-          — carte officielle &amp; photos publiques d&apos;{RESTAURANT.name}{" "}
-          (horaires du midi &amp; modalités traiteur à confirmer avec Arthur
-          Tronel).
+          — logo, carte officielle &amp; photos réelles{" "}
+          <span className="text-rice">{RESTAURANT.links.instagramHandle}</span>{" "}
+          (modalités traiteur à confirmer avec {RESTAURANT.manager}).
         </div>
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>

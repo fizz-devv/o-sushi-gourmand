@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Instagram, MapPin, Phone } from "lucide-react";
 import { NAV_LINKS, RESTAURANT } from "@/lib/restaurant-data";
@@ -9,19 +10,22 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-sm bg-seal font-serif text-xs font-bold text-rice"
-              >
-                O&apos;S
+              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/40">
+                <Image
+                  src="/images/logo-o-sushi-gourmand.png"
+                  alt={`Logo ${RESTAURANT.name}`}
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
               </span>
               <p className="font-serif text-xl font-semibold text-rice">
                 {RESTAURANT.name}
               </p>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-rice/65">
-              {RESTAURANT.tagline} Sur place, à emporter, en livraison et en
-              plateaux traiteur sur mesure.
+              {RESTAURANT.tagline} Sur place, à emporter, en livraison et en box
+              traiteur sur mesure.
             </p>
           </div>
 

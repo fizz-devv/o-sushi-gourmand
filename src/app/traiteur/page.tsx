@@ -19,19 +19,42 @@ export const metadata: Metadata = {
       "Grands plateaux 40 à 60 pièces et composition sur mesure à la demande à Villeneuve-lès-Maguelone et Montpellier Sud.",
     images: [
       {
-        url: "/images/assortiment-terrasse.avif",
-        width: 1200,
-        height: 900,
-        alt: `Service traiteur sushis — ${RESTAURANT.name}`,
+        url: "/images/traiteur-buffet-complet.jpg",
+        width: 736,
+        height: 893,
+        alt: `Box traiteur événementielles — ${RESTAURANT.name}`,
       },
     ],
   },
 };
 
+const CATERING_GALLERY = [
+  {
+    src: "/images/traiteur-box-rolls-fleurs.jpg",
+    alt: "Box traiteur de California rolls garnis de fleurs comestibles et jeunes pousses",
+    caption: "Box Rolls & fleurs comestibles",
+  },
+  {
+    src: "/images/traiteur-box-makis-salades.jpg",
+    alt: "Grands plateaux de makis fleuris et salades individuelles au sésame",
+    caption: "Plateaux Makis & salades",
+  },
+  {
+    src: "/images/traiteur-box-charcuterie-1.jpg",
+    alt: "Box apéritive charcuterie fine, fromages affinés et fleurs comestibles",
+    caption: "Box charcuterie & fromages",
+  },
+  {
+    src: "/images/traiteur-box-charcuterie-2.jpg",
+    alt: "Composition traiteur florale charcuterie et fromages sur mesure",
+    caption: "Compositions événementielles",
+  },
+] as const;
+
 export default function TraiteurPage() {
   return (
     <main id="contenu-principal" className="flex-1">
-      {/* Bloc 1 — Hero Traiteur sombre laqué */}
+      {/* Bloc 1 — Hero Traiteur sombre laqué avec vraie photo buffet */}
       <section className="border-b border-line-dark bg-lacquer py-12 text-rice sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -39,19 +62,18 @@ export default function TraiteurPage() {
               <div className="flex items-center gap-3">
                 <span className="h-[2px] w-8 bg-seal" aria-hidden="true" />
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-                  Traiteur &amp; Plateaux à la demande
+                  Traiteur &amp; Box événementielles
                 </p>
               </div>
 
               <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-rice sm:text-5xl">
-                Traiteur sushis à {RESTAURANT.address.city} &amp; Montpellier
-                Sud
+                Traiteur sushis &amp; box gourmandes à {RESTAURANT.address.city}
               </h1>
 
               <blockquote className="mt-4 border-l-2 border-seal pl-4 text-sm italic leading-relaxed text-rice/80 sm:text-base">
-                « Choisissez vos makis, california, rolls préférés, la quantité
-                et la composition. Nous réalisons le plateau qui vous
-                ressemble. »
+                « Et si vos événements avaient aussi leur touche gourmande ?
+                Choisissez vos makis, california, rolls préférés, la quantité et
+                la composition. »
               </blockquote>
 
               <ul className="mt-5 space-y-2 text-sm text-rice/85">
@@ -61,7 +83,7 @@ export default function TraiteurPage() {
                     aria-hidden="true"
                   />
                   <span>
-                    Grands formats de 40 à 60 pièces ou composition libre sur
+                    Grands plateaux de 40 à 60 pièces ou composition libre sur
                     mesure
                   </span>
                 </li>
@@ -71,8 +93,8 @@ export default function TraiteurPage() {
                     aria-hidden="true"
                   />
                   <span>
-                    Assortiments poisson, poulet, tempura, snacks chauds et
-                    végétarien
+                    Box événementielles fleuries : sushis, makis, rolls, salades
+                    &amp; planches charcuterie / fromages
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -104,8 +126,8 @@ export default function TraiteurPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
                 <Image
-                  src="/images/assortiment-terrasse.avif"
-                  alt={`Assortiment de plateaux et rolls — service traiteur ${RESTAURANT.name}`}
+                  src="/images/traiteur-buffet-complet.jpg"
+                  alt={`Assortiment de box traiteur événementielles — ${RESTAURANT.name}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -117,16 +139,38 @@ export default function TraiteurPage() {
         </div>
       </section>
 
-      {/* Bloc 2 — Matrice tarifaire des grands plateaux vérifiés */}
+      {/* Bloc 2 — Réalisations traiteur réelles & Matrice tarifaire */}
       <section className="border-b border-line bg-bamboo/55 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-seal-dark">
-              Formats à partager
+              Nos réalisations événementielles
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-              Les grands plateaux à la carte
+              Box sur mesure &amp; grands plateaux à partager
             </h2>
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {CATERING_GALLERY.map((photo) => (
+              <figure
+                key={photo.src}
+                className="overflow-hidden rounded-sm border border-line bg-rice"
+              >
+                <div className="relative aspect-[4/5] w-full bg-lacquer">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <figcaption className="px-3 py-2.5 text-xs font-medium text-ink">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
