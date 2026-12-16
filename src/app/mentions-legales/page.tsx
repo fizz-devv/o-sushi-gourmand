@@ -19,70 +19,70 @@ export default function MentionsLegalesPage() {
     >
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm font-medium text-vermilion-dark transition-colors hover:text-sumi"
+        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-seal-dark transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         <span>Retour à l&apos;accueil</span>
       </Link>
 
-      <h1 className="mt-6 font-serif text-4xl font-medium tracking-tight text-sumi sm:text-5xl">
+      <h1 className="mt-6 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
         Mentions légales
       </h1>
 
-      <div className="mt-8 space-y-7 text-sm leading-relaxed text-ishi">
-        <section className="rounded-2xl border border-vermilion/25 bg-tatami/70 p-6">
-          <h2 className="font-serif text-2xl font-medium text-sumi">
+      <div className="mt-8 space-y-7 text-sm leading-relaxed text-stone">
+        <section className="rounded-sm border-l-2 border-seal bg-bamboo/70 p-6">
+          <h2 className="font-serif text-2xl font-semibold text-ink">
             Maquette de démonstration
           </h2>
           <p className="mt-2.5">
             Ce site est une{" "}
-            <strong className="font-medium text-sumi">
+            <strong className="font-medium text-ink">
               maquette de prévisualisation
             </strong>{" "}
-            conçue pour {RESTAURANT.name} à partir de la carte officielle, des
-            photographies publiques et des données légales de l&apos;entreprise.
-            Les horaires exacts du midi, les modalités traiteur événementielles,
-            le logo vectoriel et l&apos;e-mail de contact seront confirmés avec{" "}
-            {RESTAURANT.manager} avant mise en ligne sur le nom de domaine
-            définitif.
+            réalisée pour {RESTAURANT.name} à partir de la carte officielle, des
+            photographies publiques et des données légales vérifiées de
+            l&apos;entreprise. Les horaires exacts du midi, les modalités
+            traiteur événementielles, le logo vectoriel et l&apos;e-mail de
+            contact seront validés avec {RESTAURANT.manager} avant mise en ligne
+            définitive.
           </p>
         </section>
 
-        <section className="border-t border-hairline pt-6">
-          <h2 className="font-serif text-2xl font-medium text-sumi">
-            Éditeur / Établissement présenté
+        <section className="border-t border-line pt-6">
+          <h2 className="font-serif text-2xl font-semibold text-ink">
+            Établissement présenté
           </h2>
           <dl className="mt-4 space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium text-sumi">Nom commercial :</dt>
+              <dt className="font-medium text-ink">Nom commercial :</dt>
               <dd>{RESTAURANT.name}</dd>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium text-sumi">Raison sociale :</dt>
+              <dt className="font-medium text-ink">Raison sociale :</dt>
               <dd>{RESTAURANT.legalEntity}</dd>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium text-sumi">Dirigeant :</dt>
+              <dt className="font-medium text-ink">Dirigeant :</dt>
               <dd>{RESTAURANT.manager}</dd>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium text-sumi">SIREN / SIRET :</dt>
+              <dt className="font-medium text-ink">SIREN / SIRET :</dt>
               <dd>
                 {RESTAURANT.siren} / {RESTAURANT.siret}
               </dd>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium text-sumi">Adresse :</dt>
+              <dt className="font-medium text-ink">Adresse :</dt>
               <dd>
                 {RESTAURANT.address.complement}, {RESTAURANT.address.full}
               </dd>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="font-medium text-sumi">Téléphone :</dt>
+              <dt className="font-medium text-ink">Téléphone :</dt>
               <dd>
                 <a
                   href={RESTAURANT.phone.href}
-                  className="font-medium text-vermilion-dark underline decoration-vermilion/40 underline-offset-2"
+                  className="font-medium text-seal-dark underline decoration-seal/40 underline-offset-2"
                 >
                   {RESTAURANT.phone.display}
                 </a>
@@ -91,14 +91,14 @@ export default function MentionsLegalesPage() {
           </dl>
         </section>
 
-        <section className="border-t border-hairline pt-6">
-          <h2 className="font-serif text-2xl font-medium text-sumi">
+        <section className="border-t border-line pt-6">
+          <h2 className="font-serif text-2xl font-semibold text-ink">
             Hébergement &amp; données personnelles
           </h2>
           <p className="mt-2.5">
-            Prévisualisation technique hébergée sur Vercel. Ce site vitrine ne
-            dépose aucun cookie publicitaire ni traceur tiers et ne collecte
-            aucune donnée personnelle via formulaire.
+            Prévisualisation technique hébergée sur Vercel. Aucun cookie
+            publicitaire ni traceur comportemental n&apos;est déposé sur cette
+            maquette vitrine.
           </p>
         </section>
       </div>

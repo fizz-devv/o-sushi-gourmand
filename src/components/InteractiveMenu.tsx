@@ -10,11 +10,11 @@ export function InteractiveMenu() {
 
   return (
     <div>
-      {/* Onglets de catégories — navigation légère sans scroll interminable */}
+      {/* Barre d'onglets style menu japonais */}
       <div
         role="tablist"
         aria-label="Catégories de la carte"
-        className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2"
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-line pb-4"
       >
         {MENU_TABS.map((tab) => {
           const active = tab.id === activeTabId;
@@ -25,10 +25,10 @@ export function InteractiveMenu() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTabId(tab.id)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`shrink-0 rounded-sm border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                 active
-                  ? "border-sumi bg-sumi text-washi"
-                  : "border-hairline bg-washi text-ishi hover:border-sumi/40 hover:text-sumi"
+                  ? "border-lacquer bg-lacquer text-rice"
+                  : "border-line bg-rice text-stone hover:border-ink/40 hover:text-ink"
               }`}
             >
               {tab.label}
@@ -37,37 +37,43 @@ export function InteractiveMenu() {
         })}
       </div>
 
-      {/* Sections de la catégorie sélectionnée */}
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {/* Planche menu 2 colonnes */}
+      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {currentTab.sections.map((section) => (
           <article
             key={section.id}
-            className="rounded-2xl border border-hairline bg-washi p-6 sm:p-7"
+            className="rounded-sm border border-line bg-rice p-6 sm:p-7"
           >
-            <div className="border-b border-hairline pb-4">
-              <h2 className="font-serif text-2xl font-medium text-sumi sm:text-3xl">
-                {section.title}
-              </h2>
-              {section.note && (
-                <p className="mt-1 text-xs text-muted">{section.note}</p>
-              )}
+            <div className="flex items-start justify-between gap-3 border-b-2 border-lacquer pb-3.5">
+              <div>
+                <h2 className="font-serif text-2xl font-semibold text-ink">
+                  {section.title}
+                </h2>
+                {section.note && (
+                  <p className="mt-1 text-xs text-stone">{section.note}</p>
+                )}
+              </div>
+              <span
+                aria-hidden="true"
+                className="mt-1 h-2.5 w-2.5 shrink-0 bg-seal"
+              />
             </div>
 
-            <ul className="mt-4 divide-y divide-hairline/70">
+            <ul className="mt-4 divide-y divide-line/80">
               {section.items.map((item) => (
                 <li
                   key={item.name}
                   className="flex items-baseline justify-between gap-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-sumi">{item.name}</p>
+                    <p className="text-sm font-medium text-ink">{item.name}</p>
                     {item.detail && (
-                      <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                      <p className="mt-0.5 text-xs leading-relaxed text-ash">
                         {item.detail}
                       </p>
                     )}
                   </div>
-                  <span className="shrink-0 font-serif text-lg font-semibold tabular-nums text-vermilion-dark">
+                  <span className="shrink-0 font-serif text-base font-bold tabular-nums text-seal-dark">
                     {item.price}
                   </span>
                 </li>
@@ -77,7 +83,7 @@ export function InteractiveMenu() {
         ))}
       </div>
 
-      <p className="mt-5 text-xs text-muted">
+      <p className="mt-5 text-xs text-ash">
         {RESTAURANT.menuFootnote} Tarifs relevés sur la carte officielle du
         restaurant.
       </p>

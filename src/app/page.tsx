@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  MapPin,
-  Phone,
-  Sparkles,
-  Star,
-  Truck,
-  UtensilsCrossed,
-} from "lucide-react";
+import { ArrowRight, MapPin, Navigation, Phone, Star } from "lucide-react";
 import { RESTAURANT, buildRestaurantJsonLd } from "@/lib/restaurant-data";
 
 export const metadata: Metadata = {
@@ -18,23 +10,30 @@ export const metadata: Metadata = {
   },
 };
 
-const HIGHLIGHTS = [
+const BENTO_PRICING = [
   {
-    icon: UtensilsCrossed,
-    title: "Carte complète & variée",
-    description:
-      "Sushis, makis, rolls, poke bowls, tartares, woks et bowls crousty. Sauces, gingembre et wasabi inclus.",
+    label: "Plateaux Solo & Duo",
+    price: "dès 14,90 €",
+    detail: "18 à 36 pièces · Sauces, gingembre & wasabi inclus",
+    href: "/carte",
   },
   {
-    icon: Sparkles,
-    title: "Plateaux & traiteur sur mesure",
-    description:
-      "Grands plateaux jusqu'à 60 pièces et composition personnalisée à la demande pour vos événements.",
+    label: "Poke Bowls frais",
+    price: "11,90 €",
+    detail: "Saumon, Poulet, Crevette ou Thon (12,90 €)",
+    href: "/carte",
   },
   {
-    icon: Truck,
-    title: "Sur place, à emporter & livraison",
-    description: `Au ${RESTAURANT.address.street} à ${RESTAURANT.address.city}, ou en livraison à domicile.`,
+    label: "Bowls Crousty + Boisson",
+    price: "10,00 €",
+    detail: "Tenders, Tempura, Poulet Curry, Chèvre Miel ou Cordon Bleu",
+    href: "/carte",
+  },
+  {
+    label: "Traiteur & Plateaux XL",
+    price: "40 à 60 pcs",
+    detail: "Family 44,90 €, Mix 50 €, XL 54,90 € & composition à la demande",
+    href: "/traiteur",
   },
 ];
 
@@ -48,101 +47,100 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Bloc 1 — Hero */}
-      <section className="border-b border-hairline bg-washi">
+      {/* Bloc 1 — Hero sombre laqué japonais + collage culinaire 3 vraies photos */}
+      <section className="border-b border-line-dark bg-lacquer text-rice">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="flex flex-col items-start lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-vermilion/25 bg-tatami px-3.5 py-1.5 text-xs font-medium tracking-wide text-vermilion-dark">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-vermilion"
-                  aria-hidden="true"
-                />
-                <span>
-                  {RESTAURANT.address.city} ({RESTAURANT.address.postalCode})
-                </span>
-              </p>
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-seal" aria-hidden="true" />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
+                  {RESTAURANT.address.city} · Sur place · Emporter · Livraison
+                </p>
+              </div>
 
-              <h1 className="mt-5 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-sumi sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-rice sm:text-5xl lg:text-[3.4rem]">
                 {RESTAURANT.name}
-                <span className="mt-2 block text-2xl font-normal italic text-vermilion-dark sm:text-3xl">
-                  <span className="sr-only"> — </span>
-                  Sushis &amp; Traiteur à {RESTAURANT.address.city}
+                <span className="mt-2 block text-xl font-medium text-rice/75 sm:text-2xl">
+                  Restaurant japonais &amp; traiteur sushis
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-ishi sm:text-lg">
-                {RESTAURANT.tagline} Sushis, rolls, poke bowls, woks et grands
-                plateaux à partager — sur place, à emporter ou en livraison.
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-rice/75">
+                {RESTAURANT.tagline} Sushis, makis, rolls, poke bowls, woks et
+                grands plateaux composés à la demande au cœur de{" "}
+                {RESTAURANT.address.city}.
               </p>
 
-              <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-hairline bg-tatami/75 px-4 py-2.5">
+              {/* Note Google vérifiée */}
+              <div className="mt-6 inline-flex flex-wrap items-center gap-3 border-y border-line-dark py-3 text-sm">
                 <div
-                  className="flex items-center gap-0.5 text-vermilion"
-                  aria-label={`Note moyenne de ${RESTAURANT.rating.display} sur 5`}
+                  className="flex items-center gap-0.5 text-gold"
+                  aria-label={`Note Google ${RESTAURANT.rating.display} sur 5`}
                 >
-                  {Array.from({ length: 5 }).map((_, index) => (
+                  {Array.from({ length: 5 }).map((_, i) => (
                     <Star
-                      key={index}
-                      className="h-4 w-4 fill-vermilion text-vermilion"
+                      key={i}
+                      className="h-3.5 w-3.5 fill-gold text-gold"
                       aria-hidden="true"
                     />
                   ))}
                 </div>
-                <div className="flex items-baseline gap-1.5 text-sm">
-                  <span className="font-semibold text-sumi">
-                    {RESTAURANT.rating.display} / 5
-                  </span>
-                  <span className="text-ishi">
-                    ({RESTAURANT.rating.count} avis)
-                  </span>
-                </div>
-                <span
-                  className="hidden text-hairline sm:inline"
-                  aria-hidden="true"
-                >
-                  |
+                <span className="font-semibold text-rice">
+                  {RESTAURANT.rating.display} / 5
                 </span>
-                <span className="text-xs text-muted">
-                  {RESTAURANT.rating.sourceLabel}
+                <span className="text-rice/60">
+                  ({RESTAURANT.rating.count} {RESTAURANT.rating.sourceLabel})
                 </span>
               </div>
 
-              <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-nowrap sm:items-center">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={RESTAURANT.phone.href}
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sumi px-6 py-3.5 text-sm font-medium tracking-wide text-washi transition-colors hover:bg-vermilion"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-seal px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-rice transition-colors hover:bg-seal-dark"
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Commander · {RESTAURANT.phone.display}</span>
                 </a>
                 <Link
                   href="/carte"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-sumi/20 bg-washi px-6 py-3.5 text-sm font-medium text-sumi transition-colors hover:border-vermilion hover:bg-tatami"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-rice/25 bg-lacquer-soft px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-rice transition-colors hover:border-gold hover:text-gold"
                 >
-                  <span>Voir la carte</span>
+                  <span>La carte &amp; tarifs</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
-
-              <p className="mt-5 flex items-center gap-2 text-xs text-muted sm:text-sm">
-                <MapPin
-                  className="h-4 w-4 shrink-0 text-vermilion"
-                  aria-hidden="true"
-                />
-                <span>{RESTAURANT.address.full}</span>
-              </p>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-hairline bg-tatami shadow-[0_24px_60px_-32px_rgba(24,23,21,0.22)]">
-                <div className="relative aspect-[4/3] w-full">
+            {/* Collage bento asymétrique de 3 vraies photos publiques */}
+            <div className="grid grid-cols-12 gap-3 lg:col-span-6">
+              <div className="relative col-span-7 aspect-[4/5] overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
+                <Image
+                  src="/images/assortiment-terrasse.avif"
+                  alt={`Assortiment de rolls, nems et bowl crousty chez ${RESTAURANT.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 60vw, 30vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="col-span-5 flex flex-col gap-3">
+                <div className="relative flex-1 overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
                   <Image
-                    src="/images/assortiment-terrasse.avif"
-                    alt={`Assortiment de rolls, nems et bowl crousty chez ${RESTAURANT.name} à ${RESTAURANT.address.city}`}
+                    src="/images/bowl-crousty.avif"
+                    alt={`Bowl Crousty Tenders ${RESTAURANT.name}`}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 40vw, 20vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div className="relative flex-1 overflow-hidden rounded-sm border border-line-dark bg-lacquer-soft">
+                  <Image
+                    src="/images/poke-saumon.avif"
+                    alt={`Poke saumon et avocat ${RESTAURANT.name}`}
+                    fill
+                    sizes="(max-width: 1024px) 40vw, 20vw"
                     className="object-cover object-center"
                   />
                 </div>
@@ -152,101 +150,115 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Bloc 2 — 3 points forts directs */}
-      <section className="border-b border-hairline bg-tatami/55 py-12 sm:py-16">
+      {/* Bloc 2 — Bento tarifaire direct (vrais prix vérifiés de la carte) */}
+      <section className="border-b border-line bg-bamboo/70 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-            {HIGHLIGHTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-4 rounded-2xl border border-hairline bg-washi p-6"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-tatami/80 text-vermilion">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h2 className="text-base font-semibold text-sumi">
-                      {item.title}
-                    </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ishi">
-                      {item.description}
-                    </p>
-                  </div>
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-seal-dark">
+                À la carte aujourd&apos;hui
+              </p>
+              <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink">
+                Nos incontournables
+              </h2>
+            </div>
+            <Link
+              href="/carte"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink underline decoration-seal underline-offset-4 hover:text-seal-dark"
+            >
+              <span>Toute la carte (6 rubriques)</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {BENTO_PRICING.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="group flex flex-col justify-between rounded-sm border border-line bg-rice p-5 transition-colors hover:border-lacquer"
+              >
+                <div>
+                  <p className="font-serif text-2xl font-bold tabular-nums text-seal-dark">
+                    {item.price}
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold text-ink">
+                    {item.label}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-stone">
+                    {item.detail}
+                  </p>
                 </div>
-              );
-            })}
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink group-hover:text-seal-dark">
+                  <span>Découvrir</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Bloc 3 — Aperçu rapide (Carte & Traiteur) */}
-      <section className="bg-washi py-12 sm:py-16">
+      {/* Bloc 3 — Bandeau Traiteur & Salle sur place */}
+      <section className="bg-rice py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Link
-              href="/carte"
-              className="group overflow-hidden rounded-2xl border border-hairline bg-tatami/45 transition-colors hover:border-vermilion/60"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-tatami">
-                <Image
-                  src="/images/bowl-crousty.avif"
-                  alt={`Bowl Crousty et spécialités ${RESTAURANT.name}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="p-6 sm:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-vermilion">
-                  Restaurant · Sur place, emporter &amp; livraison
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-medium text-sumi">
-                  Découvrir la carte
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ishi">
-                  Sushis, makis, California, Salmon &amp; Avocado rolls, poke
-                  bowls, tartares, woks et bowls crousty avec tarifs affichés.
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-vermilion-dark group-hover:text-sumi">
-                  <span>Consulter la carte</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
+          <div className="grid items-center gap-8 overflow-hidden rounded-sm border border-line bg-bamboo/40 lg:grid-cols-12">
+            <div className="relative aspect-[16/10] w-full bg-lacquer lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[320px]">
+              <Image
+                src="/images/salle.avif"
+                alt={`Salle intérieure d'${RESTAURANT.name} à ${RESTAURANT.address.city}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+            </div>
 
-            <Link
-              href="/traiteur"
-              className="group overflow-hidden rounded-2xl border border-hairline bg-tatami/45 transition-colors hover:border-vermilion/60"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-tatami">
-                <Image
-                  src="/images/poke-saumon.avif"
-                  alt={`Poke et plateaux traiteur sur mesure — ${RESTAURANT.name}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+            <div className="p-6 sm:p-8 lg:col-span-6 lg:p-10">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-seal-dark">
+                Place des Héros · {RESTAURANT.address.city}
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-ink">
+                En salle, à emporter ou en plateaux traiteur
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-stone">
+                Pour un déjeuner ou dîner au{" "}
+                <strong className="font-medium text-ink">
+                  {RESTAURANT.address.street}
+                </strong>
+                , une livraison locale ou une commande événementielle sur mesure
+                autour de Montpellier Sud.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/traiteur"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-lacquer px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-rice transition-colors hover:bg-seal"
+                >
+                  <span>Offre Traiteur</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <a
+                  href={RESTAURANT.links.googleMapsDirections}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-ink/20 bg-rice px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-seal"
+                >
+                  <Navigation
+                    className="h-3.5 w-3.5 text-seal"
+                    aria-hidden="true"
+                  />
+                  <span>Itinéraire Google Maps</span>
+                </a>
+              </div>
+
+              <p className="mt-5 flex items-center gap-2 text-xs text-ash">
+                <MapPin
+                  className="h-3.5 w-3.5 shrink-0 text-seal"
+                  aria-hidden="true"
                 />
-              </div>
-              <div className="p-6 sm:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-vermilion">
-                  Événements &amp; entreprises
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-medium text-sumi">
-                  Traiteur &amp; plateaux sur mesure
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ishi">
-                  Plateaux Family (42 pcs), Mix (50 pcs), XL (60 pcs) et
-                  composition à la demande autour de {RESTAURANT.address.city}{" "}
-                  et Montpellier Sud.
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-vermilion-dark group-hover:text-sumi">
-                  <span>Voir l&apos;offre traiteur</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
+                <span>{RESTAURANT.address.full}</span>
+              </p>
+            </div>
           </div>
         </div>
       </section>

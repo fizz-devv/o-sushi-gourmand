@@ -6,12 +6,12 @@ export function MobileActionBar() {
     <div
       role="region"
       aria-label="Actions rapides"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-washi/95 px-4 py-3 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line-dark bg-lacquer/95 px-4 py-2.5 backdrop-blur-md md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
         <a
           href={RESTAURANT.phone.href}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sumi px-4 py-2.5 text-sm font-semibold text-washi transition-colors hover:bg-vermilion"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-seal px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-rice transition-colors hover:bg-seal-dark"
         >
           <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Appeler</span>
@@ -20,10 +20,10 @@ export function MobileActionBar() {
           href={RESTAURANT.links.googleMapsDirections}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-sumi/20 bg-tatami px-4 py-2.5 text-sm font-semibold text-sumi transition-colors hover:border-vermilion"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-rice/25 bg-lacquer-soft px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-rice transition-colors hover:border-gold"
         >
           <Navigation
-            className="h-4 w-4 shrink-0 text-vermilion"
+            className="h-4 w-4 shrink-0 text-gold"
             aria-hidden="true"
           />
           <span>Itinéraire</span>
